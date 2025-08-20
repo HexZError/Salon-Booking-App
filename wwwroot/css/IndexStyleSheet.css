@@ -5,6 +5,7 @@
     height: 80vh;
     background-image:url('../image/heroImage1.jpg');
     background-size:cover;
+    background-position:center;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -59,5 +60,99 @@
     .hero button {
         font-size: 16px;
         padding: 10px 20px;
+    }
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f9f9f9;
+}
+
+/* Services Section */
+.services {
+    padding: 60px 100px;
+    text-align: center;
+}
+
+    .services h2 {
+        font-size: 32px;
+        margin-bottom: 30px;
+        color: #333;
+    }
+
+/* Card Grid */
+.service-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+/* Single Card */
+.card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    min-width: 260px; /* important for scroll */
+}
+
+    .card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .card img {
+        width: 100%;
+        height: 180px;
+        border-radius: 10px;
+        object-fit: cover;
+        margin-bottom: 15px;
+    }
+
+    .card h3 {
+        font-size: 20px;
+        margin-bottom: 8px;
+        color: #D8232A;
+    }
+
+    .card p {
+        font-size: 15px;
+        color: #555;
+        margin-bottom: 12px;
+    }
+
+    .card button {
+        padding: 8px 18px;
+        border: none;
+        border-radius: 6px;
+        background: #D8232A;
+        color: white;
+        cursor: pointer;
+        transition: background 0.3s;
+    }
+
+        .card button:hover {
+            background: #a5161f;
+        }
+
+/* Mobile Responsive: Horizontal Scroll */
+@media (max-width: 768px) {
+    .service-cards {
+        display: flex;
+        overflow-x: auto;
+        gap: 15px;
+        scroll-snap-type: x mandatory;
+        padding-bottom: 15px;
+    }
+
+    .card {
+        flex: 0 0 auto;
+        scroll-snap-align: start;
+    }
+    /* Hide scrollbar (optional) */
+    .service-cards::-webkit-scrollbar {
+        display: none;
     }
 }
