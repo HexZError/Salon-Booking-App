@@ -1,5 +1,5 @@
 html {
-  font-size: 14px;
+  font-size: 16px;
 }
 
 @media (min-width: 768px) {
@@ -8,15 +8,116 @@ html {
   }
 }
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
-}
-
 body {
-  margin-bottom: 60px;
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background: #fff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    position: relative;
+}
+
+/* Logo */
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #D8232A;
+    flex: 1;
+}
+
+/* Menu */
+.menu {
+    flex: 2;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+    .menu a {
+        text-decoration: none;
+        font-size: 18px;
+        color: #333;
+        transition: 0.3s;
+    }
+
+        .menu a:hover {
+            color: #D8232A;
+        }
+
+/* Book Button */
+.book-btn {
+    flex: 1;
+    text-align: right;
+}
+
+    .book-btn button {
+        padding: 10px 20px;
+        background: #D8232A;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+        .book-btn button:hover {
+            background: #a5161f;
+        }
+
+/* Hamburger */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+}
+
+    .hamburger div {
+        width: 25px;
+        height: 3px;
+        background: #333;
+        border-radius: 2px;
+    }
+.logo img{
+    width:88px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .menu,
+    .book-btn {
+        display: none;
+    }
+
+    .hamburger {
+        display: flex;
+    }
+
+    /* Open Menu */
+    .menu.active {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        background: #fff;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        padding: 20px;
+        text-align: center;
+        box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+    }
+    /*.book-btn.active {*/
+    /*  display: block;*/
+    /*  text-align: center;*/
+    /*  margin-top: 50px;*/
+    /*}*/
 }
